@@ -1,5 +1,5 @@
 # SSC for Linux
-
+## Samsung Seamless Codec (ENCODER) 
 **Stream to Galaxy Buds over Samsung Scalable Codec from Linux.**
 
 ![Silver Samsung Galaxy Buds3 Pro with illuminated blade lights](https://img.kr.news.samsung.com/kr/wp-content/uploads/2024/07/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%AA%A8%EB%B0%94%EC%9D%BC-%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EB%B2%84%EC%A6%883%ED%94%84%EB%A1%9C-%EC%96%B8%ED%8C%A92024-2.png)
