@@ -2,6 +2,10 @@
 
 **Stream to Galaxy Buds over Samsung Scalable Codec from Linux.**
 
+![Graphite wireless earbuds beside a laptop with a teal audio waveform](docs/assets/readme-cover.jpg)
+
+*AI-generated cover illustration; not an official product photo.*
+
 A standalone C encoder plus a PipeWire A2DP plugin. Built on the CELT core from Opus, with no Samsung code included.
 
 [Start here](#quick-start) · [Compatibility](#compatibility) · [Build and test](#build-and-test) · [How it works](#how-it-works)
