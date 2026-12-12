@@ -2,9 +2,9 @@
 
 **Stream to Galaxy Buds over Samsung Scalable Codec from Linux.**
 
-![Graphite wireless earbuds beside a laptop with a teal audio waveform](docs/assets/readme-cover.jpg)
+![Silver Samsung Galaxy Buds3 Pro with illuminated blade lights](https://img.kr.news.samsung.com/kr/wp-content/uploads/2024/07/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%AA%A8%EB%B0%94%EC%9D%BC-%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EB%B2%84%EC%A6%883%ED%94%84%EB%A1%9C-%EC%96%B8%ED%8C%A92024-2.png)
 
-*AI-generated cover illustration; not an official product photo.*
+*Official Galaxy Buds3 Pro product image: © Samsung Electronics, [Samsung Newsroom Korea](https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-z-%ED%8F%B4%EB%93%9C6%C2%B7%EA%B0%A4%EB%9F%AD%EC%8B%9C-z-%ED%94%8C%EB%A6%BD6%C2%B7%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EB%B2%84). Displayed unmodified under the [Newsroom’s reuse guidelines](https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%89%B4%EC%8A%A4%EB%A3%B8-%EC%BD%98%ED%85%90%EC%B8%A0-%EC%9D%B4%EC%9A%A9%EC%97%90-%EB%8C%80%ED%95%9C-%EC%95%88%EB%82%B4); the repository’s software license does not apply to this image.*
 
 A standalone C encoder plus a PipeWire A2DP plugin. Built on the CELT core from Opus, with no Samsung code included.
 
