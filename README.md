@@ -44,6 +44,39 @@ meson test -C build
 
 The encoder builds without the PipeWire and BlueZ development headers. The plugin uses PipeWire’s private codec interface, so build it against the version you plan to use.
 
+## Troubleshoot audio drops on Realtek RTL8852BE
+
+If Galaxy Buds3 Pro drop out during playback and the Bluetooth card goes to
+`bluez5.profile = "off"`, try disabling automatic headset-profile switching
+in WirePlumber 0.5. This helped in [issue #4](https://github.com/lori28167/SamsungScalableCodec-linux/issues/4),
+where a capture request during playback appeared to interrupt the A2DP transport.
+
+Try the setting for the current WirePlumber session, then reconnect the earbuds
+and play audio while opening an app that requests microphone access:
+
+```sh
+wpctl settings bluetooth.autoswitch-to-headset-profile false
+```
+
+If that helps, create
+`~/.config/wireplumber/wireplumber.conf.d/50-bluez-no-autoswitch.conf` with:
+
+```ini
+wireplumber.settings = {
+    bluetooth.autoswitch-to-headset-profile = false
+}
+```
+
+Restart WirePlumber with `systemctl --user restart wireplumber`, then reconnect
+the earbuds. A value previously saved with `wpctl settings --save` takes
+precedence over the config file. If it overrides the fragment, remove that
+saved value with `wpctl settings --delete bluetooth.autoswitch-to-headset-profile`
+and restart WirePlumber again.
+
+This setting applies to the whole user session. To use a Bluetooth microphone,
+select the headset profile manually. To restore automatic behavior, remove the
+fragment and restart WirePlumber.
+
 ## How it works
 
 The Samsung Scalable Codec bitstream (A2DP vendor codec `0x0075:0x0103`) is based on CELT with a small set of differences. Comparing symbols from the emulated Samsung encoder with an Opus decoder guided this independent implementation. The band layout, allocation table and pulse-cache index were extracted as data from Samsung’s encoder. Its shared library is not distributed here and is only needed by the comparison and table-regeneration tools.
