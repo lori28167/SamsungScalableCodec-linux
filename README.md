@@ -25,13 +25,18 @@ Reconnect your earbuds, select **ssc** in sound settings, and run `./install.sh 
 
 ## Compatibility
 
-| Mode | Profiles | What has been verified |
-| --- | --- | --- |
-| Standard SSC | `ssc`, 44.1/48 kHz | Bluetooth streaming on Galaxy Buds3 Pro (Fedora 44, PipeWire 1.6.10, WirePlumber 0.5). Galaxy Buds2 Pro were also tested; the adaptive plugin skips the 192 kbit/s preset because it sounds wrong on this model. Galaxy Buds (1st gen, SM-R170) are limited to 128 kbit/s because 192 and 229 kbit/s sound wrong on them ([issue #7](https://github.com/lori28167/SamsungScalableCodec-linux/issues/7)). |
-| UHQ | `ssc_uhq`, 96 kHz / 24-bit | Encoder round-trip tests; hardware playback has not been confirmed. |
-| Decoder | Not available | This project sends audio to earbuds; it does not implement the receiving side. |
+### Supported earbuds
 
-16-bit / 192 kHz is not supported. Other earbuds, firmware versions and distributions are untested. If the earbuds refuse the codec, PipeWire falls back to AAC or SBC.
+| Earbuds | `ssc` (44.1/48 kHz) | `ssc_uhq` (96 kHz / 24-bit) | Bitrates and notes |
+| --- | --- | --- | --- |
+| Galaxy Buds3 Pro | ✅ Works | ⚠️ Experimental: offered by the earbuds, sound quality not confirmed | Up to 229 kbit/s. Tested at 48 kHz on Fedora 44, PipeWire 1.6.10. |
+| Galaxy Buds2 Pro | ✅ Works | ❌ Not offered by the earbuds | 88, 96, 128 and 229 kbit/s sound right. 192 kbit/s [sounds wrong](https://github.com/lori28167/SamsungScalableCodec-linux/issues/3), so bitrate adaptation skips it. |
+| Galaxy Buds (1st gen, SM-R170) | ✅ Works, up to 128 kbit/s | ❌ Not offered by the earbuds | 192 and 229 kbit/s [sound wrong](https://github.com/lori28167/SamsungScalableCodec-linux/issues/7), so a device rule caps this model at 128 kbit/s. Tested at 48 kHz; the automatic cap itself is not yet confirmed on hardware. |
+| Other Galaxy Buds | ❔ Untested | ❔ Untested | Reports are welcome in the [issues](https://github.com/lori28167/SamsungScalableCodec-linux/issues). |
+
+The plugin only sends audio to the earbuds. It does not include a decoder and does not handle the microphone.
+
+16-bit / 192 kHz is not supported. Other firmware versions and distributions may behave differently. If the earbuds refuse the codec, PipeWire falls back to AAC or SBC.
 
 ## Build and test
 
