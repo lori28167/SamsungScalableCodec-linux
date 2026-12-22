@@ -1,9 +1,8 @@
+![SSC for Linux: Galaxy Buds3 Pro between the codec's 22 frequency bands, left channel in blue and right channel in orange](img/banner.svg)
+
 # SSC for Linux
 ## Samsung Seamless Codec (ENCODER) 
 **Stream to Galaxy Buds over Samsung Scalable Codec from Linux.**
-
-![Silver Samsung Galaxy Buds3 Pro with illuminated blade lights](img/img1.png)
-
 
 A standalone C encoder plus a PipeWire A2DP plugin. Built on the CELT core from Opus, with no Samsung code included.
 
