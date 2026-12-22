@@ -66,6 +66,10 @@ struct impl {
 	float conv[SSC_FRAME_SAMPLES * 2];	/* S32 input converted to float */
 };
 
+struct props {
+	int max_preset;		/* bluez5.a2dp.ssc.max-preset, -1 when not set */
+};
+
 extern const struct media_codec a2dp_codec_ssc_uhq;
 
 static const struct media_codec_config ssc_rates[] = {
@@ -194,13 +198,44 @@ static int preset_from_name(const char *s)
 	return -1;
 }
 
+/* A preset name that is valid for this mode (normal or UHQ), or -1 */
+static int preset_for_mode(const char *name, bool uhq)
+{
+	int preset = name != NULL ? preset_from_name(name) : -1;
+
+	return preset >= 0 && (ssc_preset_is_uhq(preset) == 1) == uhq ? preset : -1;
+}
+
+/*
+ * The ceiling is per device: some earbuds accept the codec but play the higher presets wrong, and neither their
+ * capabilities (not passed to init) nor the negotiated configuration tell. The WirePlumber rules in
+ * 60-ssc-codec.conf set it by product id.
+ */
+static void *codec_init_props(const struct media_codec *codec, uint32_t flags, const struct spa_dict *settings)
+{
+	struct props *p = calloc(1, sizeof(*p));
+	const char *str = settings ? spa_dict_lookup(settings, SSC_KEY_MAX_PRESET) : NULL;
+
+	if (p == NULL)
+		return NULL;
+	p->max_preset = preset_for_mode(str, codec == &a2dp_codec_ssc_uhq);
+	if (str != NULL && preset_from_name(str) < 0)
+		spa_log_warn(log_, "SSC: ignoring unknown preset '%s' in " SSC_KEY_MAX_PRESET, str);
+	return p;
+}
+
+static void codec_clear_props(void *props)
+{
+	free(props);
+}
+
 static void *codec_init(const struct media_codec *codec, uint32_t flags,
 		void *config, size_t config_len, const struct spa_audio_info *info,
 		void *props, size_t mtu)
 {
 	struct impl *this;
 	a2dp_ssc_t *conf = config;
-	const char *env;
+	const struct props *p = props;
 	int res = 0, preset, lowest, sample_size;
 	bool uhq;
 
@@ -234,9 +269,10 @@ static void *codec_init(const struct media_codec *codec, uint32_t flags,
 	preset = uhq ? SSC_PRESET_UHQ_291K : SSC_PRESET_229K;
 	lowest = uhq ? SSC_PRESET_UHQ_152K : SSC_PRESET_88K;
 	/* Preset for experiments: SSC_PRESET=88k|96k|128k|192k|229k (44.1/48 kHz) or uhq152k|uhq291k|uhq584k in the PipeWire environment */
-	env = getenv("SSC_PRESET");
-	if (env != NULL && preset_from_name(env) >= 0 && (ssc_preset_is_uhq(preset_from_name(env)) == 1) == uhq)
-		preset = preset_from_name(env);
+	if (preset_for_mode(getenv("SSC_PRESET"), uhq) >= 0)
+		preset = preset_for_mode(getenv("SSC_PRESET"), uhq);
+	else if (p != NULL && p->max_preset >= 0)
+		preset = p->max_preset;
 	/* the RTP header and one frame must fit in the L2CAP MTU */
 	while (preset > lowest && sizeof(struct rtp_header) + (size_t)ssc_frame_bytes(preset) > mtu)
 		preset--;
@@ -451,6 +487,8 @@ const struct media_codec a2dp_codec_ssc = {
 	.fill_caps = codec_fill_caps,
 	.select_config = codec_select_config,
 	.enum_config = codec_enum_config,
+	.init_props = codec_init_props,
+	.clear_props = codec_clear_props,
 	.init = codec_init,
 	.deinit = codec_deinit,
 	.get_block_size = codec_get_block_size,
@@ -474,6 +512,8 @@ const struct media_codec a2dp_codec_ssc_uhq = {
 	.fill_caps = NULL,
 	.select_config = codec_select_config,
 	.enum_config = codec_enum_config,
+	.init_props = codec_init_props,
+	.clear_props = codec_clear_props,
 	.init = codec_init,
 	.deinit = codec_deinit,
 	.get_block_size = codec_get_block_size,
