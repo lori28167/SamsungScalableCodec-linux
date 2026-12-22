@@ -1,12 +1,14 @@
 ![SSC for Linux: Galaxy Buds3 Pro between the codec's 22 frequency bands, left channel in blue and right channel in orange](img/banner.svg)
 
-# SSC for Linux
+# SSC for Linux: Samsung Galaxy Buds codec for PipeWire
 ## Samsung Seamless Codec (ENCODER) 
 **Stream to Galaxy Buds over Samsung Scalable Codec from Linux.**
 
+Without this plugin, Galaxy Buds on Linux play over AAC or SBC. It adds the Samsung Scalable Codec (SSC, also known as Samsung Seamless Codec) as a Bluetooth codec in PipeWire and WirePlumber, on distributions such as Fedora, Ubuntu and Arch Linux.
+
 A standalone C encoder plus a PipeWire A2DP plugin. Built on the CELT core from Opus, with no Samsung code included.
 
-[Start here](#quick-start) · [Compatibility](#compatibility) · [Build and test](#build-and-test) · [How it works](#how-it-works)
+[Start here](#quick-start) · [Compatibility](#compatibility) · [Build and test](#build-and-test) · [How it works](#how-it-works) · [FAQ](#faq)
 
 ## Quick start
 
@@ -101,6 +103,28 @@ The plugin adapts bitrate when the Bluetooth send queue fills. See [the encoder]
 To cap one model only, set `bluez5.a2dp.ssc.max-preset` to one of the same names in a WirePlumber device rule; `SSC_PRESET` takes precedence over it. `install.sh` installs the rules for models with known problems, [60-ssc-codec.conf](src/pipewire/60-ssc-codec.conf), in `/usr/share/wireplumber/wireplumber.conf.d/`. If you install the plugin by hand, or `/usr` is read-only, copy that file to `~/.config/wireplumber/wireplumber.conf.d/` and restart WirePlumber.
 
 The standard encoder accepts 16-bit, 32-bit and floating-point input. Its presets are 88, 96, 128, 192 and 229 kbit/s; UHQ offers 152, 291 and 584 kbit/s. The encoder does not yet implement Samsung’s high-band allocation boost or per-frame bandwidth detection. The [Arch package draft](packaging/arch/) is untested; its pacman hook replaces the aptX plugin and the package must be rebuilt after PipeWire updates.
+
+## FAQ
+
+### How do I use the Samsung Seamless Codec with Galaxy Buds on Linux?
+
+Build and install the plugin with `./install.sh`, reconnect the earbuds and select **ssc** in your sound settings. See [Quick start](#quick-start).
+
+### Which Galaxy Buds work?
+
+Galaxy Buds3 Pro, Galaxy Buds2 Pro and the first Galaxy Buds (SM-R170) have been tested. Other models, such as Galaxy Buds FE, Buds Live, Buds2, Buds Pro and Buds3, are untested. See [Supported earbuds](#supported-earbuds).
+
+### Is SSC lossless?
+
+No. It is a lossy codec, and the standard presets here go up to 229 kbit/s.
+
+### Does it support 24-bit / 96 kHz UHQ audio on Linux?
+
+Experimentally. The `ssc_uhq` profile appears only on earbuds that offer it, and its sound quality has not been confirmed.
+
+### Do I need a Samsung phone or Samsung's software?
+
+No. The encoder is an independent implementation that runs entirely on your computer.
 
 ## License and disclaimer
 
