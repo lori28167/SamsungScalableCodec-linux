@@ -34,6 +34,18 @@ Reconnect your earbuds, select **ssc** in sound settings, and run `./install.sh 
 | Galaxy Buds (1st gen, SM-R170) | ✅ Works, up to 128 kbit/s | ❌ Not offered by the earbuds | 192 and 229 kbit/s [sound wrong](https://github.com/lori28167/SamsungScalableCodec-linux/issues/7), so a device rule caps this model at 128 kbit/s. Tested at 48 kHz; the automatic cap itself is not yet confirmed on hardware. |
 | Other Galaxy Buds | ❔ Untested | ❔ Untested | Reports are welcome in the [issues](https://github.com/lori28167/SamsungScalableCodec-linux/issues). |
 
+### Tested Wi-Fi/Bluetooth cards
+
+| Card | Bluetooth ID | Tested with | Result |
+| --- | --- | --- | --- |
+| Intel Wi-Fi 7 BE213 | `8086:e476` (PCIe) | Galaxy Buds (1st gen), Fedora 45 Kinoite, PipeWire 1.6.12 | ✅ Works at 128 kbit/s, the limit of these earbuds ([issue #7](https://github.com/lori28167/SamsungScalableCodec-linux/issues/7)) |
+| Intel Wi-Fi 6E AX210 | `8087:0032` (USB) | Galaxy Buds2 Pro, CachyOS, PipeWire 1.6.10 | ✅ Works up to 229 kbit/s. Short stutters at a fixed 229 kbit/s led to the bitrate adaptation ([issue #1](https://github.com/lori28167/SamsungScalableCodec-linux/issues/1)) |
+| Intel Wi-Fi 6 AX200 | `8087:0029` (USB) | Galaxy Buds2 Pro, Ubuntu 26.04, PipeWire 1.6.2 | ✅ Works up to 229 kbit/s ([issue #3](https://github.com/lori28167/SamsungScalableCodec-linux/issues/3)) |
+| Realtek RTL8852BT | `13d3:3619` (USB) | Galaxy Buds3 Pro, Fedora 44, PipeWire 1.6.10 | ⚠️ Works, with occasional disconnections of unknown cause, also seen with AAC and SBC |
+| Realtek RTL8852BE | Not reported | Galaxy Buds3 Pro | ⚠️ Works after [disabling the automatic headset profile](#troubleshoot-audio-drops-on-realtek-rtl8852be) ([issue #4](https://github.com/lori28167/SamsungScalableCodec-linux/issues/4)) |
+
+Other cards are untested.
+
 The plugin only sends audio to the earbuds. It does not include a decoder and does not handle the microphone.
 
 16-bit / 192 kHz is not supported. Other firmware versions and distributions may behave differently. If the earbuds refuse the codec, PipeWire falls back to AAC or SBC.
