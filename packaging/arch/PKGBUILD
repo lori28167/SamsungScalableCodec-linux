@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Maintainer: lori28167 <lori28167@users.noreply.github.com>
 pkgname=ssc-codec-git
-pkgver=0.1.0.r0.g0000000
+pkgver=0.1.0.r35.g557938d
 pkgrel=1
 pkgdesc='Samsung Scalable/Seamless Codec (SSC) A2DP codec for PipeWire (Galaxy Buds), replaces the aptx plugin'
 arch=('x86_64')
