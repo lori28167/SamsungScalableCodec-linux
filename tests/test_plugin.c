@@ -313,6 +313,46 @@ int main(int argc, char **argv)
 			codec->deinit(enc);
 		free(pcm);
 	}
+	/* per-device ceiling, as set by the WirePlumber rules (Galaxy Buds 1st gen: 128k) */
+	{
+		static const struct { const char *setting, *env; int bitrate, uhq_bitrate; } limits[] = {
+			{ NULL, NULL, 229000, 291000 },
+			{ "128k", NULL, 128000, 291000 },
+			{ "128k", "229k", 229000, 291000 },
+			{ "128k", "bogus", 128000, 291000 },
+			{ "uhq152k", NULL, 229000, 152000 },
+			{ "bogus", NULL, 229000, 291000 },
+		};
+
+		for (size_t l = 0; l < sizeof(limits) / sizeof(limits[0]); l++)
+			for (int u = 0; u < 2; u++) {
+				const struct media_codec *c = host->codecs[u];
+				uint8_t conf[7] = { 0x75, 0, 0, 0, 0x03, 0x01, u ? 0x0a : 0x18 };
+				struct spa_audio_info info = make_info(u ? 96000 : 48000, SPA_AUDIO_FORMAT_S16);
+				struct spa_dict_item item = SPA_DICT_ITEM_INIT(SSC_KEY_MAX_PRESET, limits[l].setting);
+				struct spa_dict settings = SPA_DICT_INIT(&item, 1);
+				void *props = c->init_props(c, 0, limits[l].setting ? &settings : NULL), *enc;
+				int expect = u ? limits[l].uhq_bitrate : limits[l].bitrate, bitrate = 0;
+
+				if (limits[l].env)
+					setenv("SSC_PRESET", limits[l].env, 1);
+				enc = c->init(c, 0, conf, 7, &info, props, 895);
+				unsetenv("SSC_PRESET");
+				CHECK(props != NULL && enc != NULL, "limit %zu, %s: init failed", l, c->name);
+				if (enc) {
+					/* a healthy queue must not take it above the ceiling, also after a step down */
+					for (i = 0; i < 2 * SSC_ABR_INCREASE_HOLD; i++)
+						bitrate = c->abr_process(enc, 0);
+					CHECK(bitrate == expect, "limit %zu, %s: %d bit/s, expected %d", l, c->name, bitrate, expect);
+					c->reduce_bitpool(enc);
+					for (i = 0; i < 3 * SSC_ABR_INCREASE_HOLD; i++)
+						bitrate = c->abr_process(enc, 0);
+					CHECK(bitrate == expect, "limit %zu, %s: climbed back to %d bit/s, expected %d", l, c->name, bitrate, expect);
+					c->deinit(enc);
+				}
+				c->clear_props(props);
+			}
+	}
 	/* UHQ variant: 96 kHz, two 9 ms frames per packet */
 	{
 		const struct media_codec *uhq = host->codecs[1];

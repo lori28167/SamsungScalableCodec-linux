@@ -16,6 +16,8 @@ set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 NAME=libspa-codec-bluez5-aptx.so
 BUILD=build
+RULES=60-ssc-codec.conf
+RULES_DIR=/usr/share/wireplumber/wireplumber.conf.d
 
 die() { echo "error: $*" >&2; exit 1; }
 
@@ -47,7 +49,7 @@ for o in json.load(sys.stdin):
     ;;
 --uninstall)
     echo "removing $DIR/$NAME"
-    sudo rm -f "$DIR/$NAME"
+    sudo rm -f "$DIR/$NAME" "$RULES_DIR/$RULES"
     restart_session
     exit 0
     ;;
@@ -74,6 +76,7 @@ if [ -f "$DIR/$NAME" ] && [ ! -f "$DIR/$NAME.previous" ]; then
     sudo cp -p "$DIR/$NAME" "$DIR/$NAME.previous"
 fi
 sudo install -m 0755 "$BUILD/$NAME" "$DIR/$NAME"
+sudo install -D -m 0644 "src/pipewire/$RULES" "$RULES_DIR/$RULES"
 echo "installed $DIR/$NAME for PipeWire $(pkg-config --modversion libpipewire-0.3)"
 restart_session
 echo "check with: ./install.sh --status"

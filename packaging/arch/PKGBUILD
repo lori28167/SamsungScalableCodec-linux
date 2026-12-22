@@ -43,6 +43,7 @@ check() {
 package() {
     # not in the PipeWire plugin directory: that file belongs to pipewire-audio (aptx), see ssc-codec.hook
     install -Dm755 build/libspa-codec-bluez5-aptx.so "$pkgdir/usr/lib/ssc-codec/libspa-codec-bluez5-aptx.so"
+    install -Dm644 SamsungScalableCodec-linux/src/pipewire/60-ssc-codec.conf "$pkgdir/usr/share/wireplumber/wireplumber.conf.d/60-ssc-codec.conf"
     install -Dm755 ssc-codec-activate "$pkgdir/usr/share/libalpm/scripts/ssc-codec-activate"
     install -Dm644 ssc-codec.hook "$pkgdir/usr/share/libalpm/hooks/ssc-codec.hook"
     install -Dm644 SamsungScalableCodec-linux/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

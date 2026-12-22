@@ -58,6 +58,9 @@ if spa_dep.found() and cc.has_header('bluetooth/bluetooth.h')
     name_prefix: 'lib',
     install: true,
     install_dir: plugin_dir / 'bluez5')
+  # per-model preset limits, applied by WirePlumber
+  install_data('src/pipewire/60-ssc-codec.conf',
+    install_dir: get_option('datadir') / 'wireplumber' / 'wireplumber.conf.d')
 
   test_plugin = executable('test_plugin', 'tests/test_plugin.c',
     include_directories: [pw_inc, ssc_inc, celt_inc],

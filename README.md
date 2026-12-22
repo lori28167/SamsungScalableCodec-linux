@@ -27,7 +27,7 @@ Reconnect your earbuds, select **ssc** in sound settings, and run `./install.sh 
 
 | Mode | Profiles | What has been verified |
 | --- | --- | --- |
-| Standard SSC | `ssc`, 44.1/48 kHz | Bluetooth streaming on Galaxy Buds3 Pro (Fedora 44, PipeWire 1.6.10, WirePlumber 0.5). Galaxy Buds2 Pro were also tested; the adaptive plugin skips the 192 kbit/s preset because it sounds wrong on this model. |
+| Standard SSC | `ssc`, 44.1/48 kHz | Bluetooth streaming on Galaxy Buds3 Pro (Fedora 44, PipeWire 1.6.10, WirePlumber 0.5). Galaxy Buds2 Pro were also tested; the adaptive plugin skips the 192 kbit/s preset because it sounds wrong on this model. Galaxy Buds (1st gen, SM-R170) are limited to 128 kbit/s because 192 and 229 kbit/s sound wrong on them ([issue #7](https://github.com/lori28167/SamsungScalableCodec-linux/issues/7)). |
 | UHQ | `ssc_uhq`, 96 kHz / 24-bit | Encoder round-trip tests; hardware playback has not been confirmed. |
 | Decoder | Not available | This project sends audio to earbuds; it does not implement the receiving side. |
 
@@ -81,6 +81,8 @@ fragment and restart WirePlumber.
 The Samsung Scalable Codec bitstream (A2DP vendor codec `0x0075:0x0103`) is based on CELT with a small set of differences. Comparing symbols from the emulated Samsung encoder with an Opus decoder guided this independent implementation. The band layout, allocation table and pulse-cache index were extracted as data from Samsung’s encoder. Its shared library is not distributed here and is only needed by the comparison and table-regeneration tools.
 
 The plugin adapts bitrate when the Bluetooth send queue fills. See [the encoder](src/ssc.c), [the PipeWire plugin](src/pipewire/), [the tests](tests/) and [the research tools](tools/). WirePlumber logs bitrate changes. Set `SSC_PRESET` in WirePlumber’s environment to cap the bitrate at `88k`, `96k`, `128k`, `192k`, `229k`, `uhq152k`, `uhq291k` or `uhq584k`.
+
+To cap one model only, set `bluez5.a2dp.ssc.max-preset` to one of the same names in a WirePlumber device rule; `SSC_PRESET` takes precedence over it. `install.sh` installs the rules for models with known problems, [60-ssc-codec.conf](src/pipewire/60-ssc-codec.conf), in `/usr/share/wireplumber/wireplumber.conf.d/`. If you install the plugin by hand, or `/usr` is read-only, copy that file to `~/.config/wireplumber/wireplumber.conf.d/` and restart WirePlumber.
 
 The standard encoder accepts 16-bit, 32-bit and floating-point input. Its presets are 88, 96, 128, 192 and 229 kbit/s; UHQ offers 152, 291 and 584 kbit/s. The encoder does not yet implement Samsung’s high-band allocation boost or per-frame bandwidth detection. The [Arch package draft](packaging/arch/) is untested; its pacman hook replaces the aptX plugin and the package must be rebuilt after PipeWire updates.
 
