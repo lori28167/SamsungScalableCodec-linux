@@ -1,0 +1,26 @@
+Source: ssc-codec
+Section: sound
+Priority: optional
+Maintainer: lori28167 <info@lori28167.it>
+Build-Depends: debhelper-compat (= 13),
+               libbluetooth-dev,
+               libspa-0.2-dev (>= 1.6),
+               meson,
+               pkgconf
+Standards-Version: 4.7.0
+Homepage: https://github.com/lori28167/SamsungScalableCodec-linux
+Rules-Requires-Root: no
+
+Package: ssc-codec
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, ${spa:Depends}
+Recommends: wireplumber
+Description: Samsung Seamless Codec (SSC) for Galaxy Buds in PipeWire
+ Streams Bluetooth A2DP audio to Samsung Galaxy Buds with the Samsung Scalable
+ Codec (SSC, also known as Samsung Seamless Codec), including an experimental
+ 96 kHz UHQ profile.
+ .
+ The plugin takes the aptX slot of PipeWire: aptX does not work while this
+ package is installed and comes back when it is removed.
+ .
+ This is experimental, independent software, not affiliated with Samsung.

@@ -1,0 +1,31 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: SamsungScalableCodec-linux
+Source: https://github.com/lori28167/SamsungScalableCodec-linux
+
+Files: *
+Copyright: 2026 lori28167
+License: GPL-3.0-or-later
+
+Files: third_party/celt/*
+Copyright: Xiph.Org Foundation, CSIRO and the Opus contributors
+License: BSD-3-Clause
+Comment: The full notice is installed as COPYING.opus next to this file.
+
+Files: third_party/pipewire-bluez5/*
+Copyright: Wim Taymans and the PipeWire contributors
+License: Expat
+Comment: The full notice is installed as COPYING.pipewire next to this file.
+
+License: GPL-3.0-or-later
+ This program is free software: you can redistribute it and/or modify it under
+ the terms of the GNU General Public License as published by the Free Software
+ Foundation, either version 3 of the License, or (at your option) any later
+ version.
+ .
+ On Debian systems the full text is in /usr/share/common-licenses/GPL-3.
+
+License: BSD-3-Clause
+ See COPYING.opus.
+
+License: Expat
+ See COPYING.pipewire.

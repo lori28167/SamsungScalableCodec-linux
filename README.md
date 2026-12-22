@@ -26,6 +26,17 @@ systemctl --user restart wireplumber
 
 The package replaces the aptX plugin of `pipewire-audio`. Rebuild it after every PipeWire update.
 
+### Ubuntu
+
+Packages for Ubuntu 26.04 and 26.10 (amd64) are attached to the [latest release](https://github.com/lori28167/SamsungScalableCodec-linux/releases/latest). Download the one for your version, then run this in the folder that contains it, with the name of your file:
+
+```bash
+sudo apt install ./ssc-codec_0.1.0_ubuntu26.04_amd64.deb
+systemctl --user restart wireplumber
+```
+
+Each package only fits the PipeWire version of its Ubuntu release. aptX stops working while it is installed and comes back with `sudo apt remove ssc-codec`. Ubuntu 24.04 is not supported because its PipeWire (1.0) is too old. To build the package yourself, see [build-deb.sh](packaging/build-deb.sh).
+
 ### Fedora and other distributions
 
 On Fedora, the build needs Meson, a C compiler, `pipewire-devel` and `bluez-libs-devel`. From the repository root:
@@ -123,7 +134,7 @@ The standard encoder accepts 16-bit, 32-bit and floating-point input. Its preset
 
 ### How do I use the Samsung Seamless Codec with Galaxy Buds on Linux?
 
-On Arch Linux, install `ssc-codec-git` from the AUR. On other distributions, build and install the plugin with `./install.sh`. Then reconnect the earbuds and select **ssc** in your sound settings. See [Quick start](#quick-start).
+On Arch Linux, install `ssc-codec-git` from the AUR. On Ubuntu 26.04 and 26.10, install the package from the latest release. On other distributions, build and install the plugin with `./install.sh`. Then reconnect the earbuds and select **ssc** in your sound settings. See [Quick start](#quick-start).
 
 ### Which Galaxy Buds work?
 

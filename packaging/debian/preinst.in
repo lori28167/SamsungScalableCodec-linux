@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+# libspa-0.2-bluetooth owns this file (the aptX plugin): keep it aside while this package is installed
+plugin=/usr/lib/@MULTIARCH@/spa-0.2/bluez5/libspa-codec-bluez5-aptx.so
+case "$1" in
+install|upgrade)
+    dpkg-divert --package ssc-codec --add --rename --divert "$plugin.distrib" "$plugin"
+    ;;
+esac
+#DEBHELPER#

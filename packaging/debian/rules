@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+# SPDX-License-Identifier: GPL-3.0-or-later
+include /usr/share/dpkg/architecture.mk
+
+# The plugin uses PipeWire's private codec interface: only accept the upstream version it was built against
+SPA_VERSION := $(shell dpkg-query -W -f '$${source:Upstream-Version}' libspa-0.2-dev)
+SPA_NEXT := $(shell echo $(SPA_VERSION) | awk -F. -v OFS=. '{ $$NF++; print }')
+
+%:
+	dh $@
+
+# the plugin path contains the architecture triplet
+execute_before_dh_installdeb:
+	sed 's/@MULTIARCH@/$(DEB_HOST_MULTIARCH)/' debian/preinst.in > debian/ssc-codec.preinst
+	sed 's/@MULTIARCH@/$(DEB_HOST_MULTIARCH)/' debian/postrm.in > debian/ssc-codec.postrm
+
+override_dh_gencontrol:
+	dh_gencontrol -- -V'spa:Depends=libspa-0.2-bluetooth (>= $(SPA_VERSION)), libspa-0.2-bluetooth (<< $(SPA_NEXT)~)'
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym

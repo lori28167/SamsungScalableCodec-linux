@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+# put the aptX plugin back
+plugin=/usr/lib/@MULTIARCH@/spa-0.2/bluez5/libspa-codec-bluez5-aptx.so
+case "$1" in
+remove|abort-install|disappear)
+    dpkg-divert --package ssc-codec --remove --rename --divert "$plugin.distrib" "$plugin"
+    ;;
+esac
+#DEBHELPER#
