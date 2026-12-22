@@ -54,9 +54,20 @@ systemctl --user restart wireplumber
 
 On Debian testing and unstable, PipeWire changes often: build the package yourself with [build-deb.sh](packaging/build-deb.sh). As on Ubuntu, aptX stops working while the package is installed and comes back when you remove it.
 
-### Fedora and other distributions
+### Fedora
 
-On Fedora, the build needs Meson, a C compiler, `pipewire-devel` and `bluez-libs-devel`. From the repository root:
+Packages for Fedora 44 and 45 (x86_64) are attached to the [latest release](https://github.com/lori28167/SamsungScalableCodec-linux/releases/latest). Download the one for your version (`fc44` or `fc45`), then run this in the folder that contains it, with the name of your file:
+
+```bash
+sudo dnf install ./ssc-codec-0.1.0-1.fc45.x86_64.rpm
+systemctl --user restart wireplumber
+```
+
+The package works with PipeWire 1.6.x and conflicts with `pipewire-codec-aptx`. If you installed the plugin with `install.sh` before, run `./install.sh --uninstall` first. To remove the package, run `sudo dnf remove ssc-codec`.
+
+### Other distributions
+
+The build needs Meson, a C compiler, and the development packages of PipeWire (`libspa-0.2`) and BlueZ, called `pipewire-devel` and `bluez-libs-devel` on Fedora. From the repository root:
 
 ```bash
 ./install.sh --dry-run   # build and test without installing
@@ -151,7 +162,7 @@ The standard encoder accepts 16-bit, 32-bit and floating-point input. Its preset
 
 ### How do I use the Samsung Seamless Codec with Galaxy Buds on Linux?
 
-On Arch Linux, install `ssc-codec-git` from the AUR. On Ubuntu 26.04 and 26.10 or Debian 13 with backports, install the package from the latest release. On other distributions, build and install the plugin with `./install.sh`. Then reconnect the earbuds and select **ssc** in your sound settings. See [Quick start](#quick-start).
+On Arch Linux, install `ssc-codec-git` from the AUR. On Fedora 44 and 45, Ubuntu 26.04 and 26.10, or Debian 13 with backports, install the package from the latest release. On other distributions, build and install the plugin with `./install.sh`. Then reconnect the earbuds and select **ssc** in your sound settings. See [Quick start](#quick-start).
 
 ### Which Galaxy Buds work?
 
