@@ -15,6 +15,19 @@ A standalone C encoder plus a PipeWire A2DP plugin. Built on the CELT core from 
 > [!IMPORTANT]
 > The plugin uses PipeWire’s **aptX slot**. It cannot coexist with a real aptX plugin, and it must be rebuilt after every PipeWire update.
 
+### Arch Linux
+
+Install [ssc-codec-git](https://aur.archlinux.org/packages/ssc-codec-git) from the AUR with an AUR helper such as `yay`:
+
+```bash
+yay -S ssc-codec-git
+systemctl --user restart wireplumber
+```
+
+The package replaces the aptX plugin of `pipewire-audio`. Rebuild it after every PipeWire update.
+
+### Fedora and other distributions
+
 On Fedora, the build needs Meson, a C compiler, `pipewire-devel` and `bluez-libs-devel`. From the repository root:
 
 ```bash
@@ -22,7 +35,9 @@ On Fedora, the build needs Meson, a C compiler, `pipewire-devel` and `bluez-libs
 ./install.sh             # install with sudo and restart WirePlumber
 ```
 
-Reconnect your earbuds, select **ssc** in sound settings, and run `./install.sh --status` to check which codec is active. Start with low volume if testing **ssc_uhq**. To remove the plugin, run `./install.sh --uninstall`.
+### After installing
+
+Reconnect your earbuds and select **ssc** in sound settings. From the repository root, `./install.sh --status` shows which codec is active. Start with low volume if testing **ssc_uhq**. To remove a plugin installed with the script, run `./install.sh --uninstall`.
 
 ## Compatibility
 
@@ -102,13 +117,13 @@ The plugin adapts bitrate when the Bluetooth send queue fills. See [the encoder]
 
 To cap one model only, set `bluez5.a2dp.ssc.max-preset` to one of the same names in a WirePlumber device rule; `SSC_PRESET` takes precedence over it. `install.sh` installs the rules for models with known problems, [60-ssc-codec.conf](src/pipewire/60-ssc-codec.conf), in `/usr/share/wireplumber/wireplumber.conf.d/`. If you install the plugin by hand, or `/usr` is read-only, copy that file to `~/.config/wireplumber/wireplumber.conf.d/` and restart WirePlumber.
 
-The standard encoder accepts 16-bit, 32-bit and floating-point input. Its presets are 88, 96, 128, 192 and 229 kbit/s; UHQ offers 152, 291 and 584 kbit/s. The encoder does not yet implement Samsung’s high-band allocation boost or per-frame bandwidth detection. The [Arch package draft](packaging/arch/) is untested; its pacman hook replaces the aptX plugin and the package must be rebuilt after PipeWire updates.
+The standard encoder accepts 16-bit, 32-bit and floating-point input. Its presets are 88, 96, 128, 192 and 229 kbit/s; UHQ offers 152, 291 and 584 kbit/s. The encoder does not yet implement Samsung’s high-band allocation boost or per-frame bandwidth detection. The [Arch package](packaging/arch/) uses a pacman hook to put the plugin back after `pipewire-audio` updates.
 
 ## FAQ
 
 ### How do I use the Samsung Seamless Codec with Galaxy Buds on Linux?
 
-Build and install the plugin with `./install.sh`, reconnect the earbuds and select **ssc** in your sound settings. See [Quick start](#quick-start).
+On Arch Linux, install `ssc-codec-git` from the AUR. On other distributions, build and install the plugin with `./install.sh`. Then reconnect the earbuds and select **ssc** in your sound settings. See [Quick start](#quick-start).
 
 ### Which Galaxy Buds work?
 
