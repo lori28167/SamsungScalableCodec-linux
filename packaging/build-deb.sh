@@ -19,7 +19,7 @@ tar -C "$SRC" --exclude=./.git --exclude='./build*' -cf - . | tar -C "$WORK/ssc-
 cp -r "$SRC/packaging/debian" "$WORK/ssc-codec/debian"
 cd "$WORK/ssc-codec"
 # one version per release, so that the packages do not get mixed up
-sed -i "1s/(\([^)]*\)) [a-z]*;/(\1~${ID}${VERSION_ID:-}.1) ${VERSION_CODENAME:-unstable};/" debian/changelog
+sed -i "1s/(\([^)]*\)) [a-z]*;/(\1~${ID}${VERSION_ID:-$VERSION_CODENAME}.1) ${VERSION_CODENAME};/" debian/changelog
 dpkg-buildpackage -b -us -uc
 cp "$WORK"/ssc-codec_*.deb "$OUT/"
 ls -l "$OUT"/ssc-codec_*.deb

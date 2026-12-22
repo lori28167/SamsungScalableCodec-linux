@@ -4,7 +4,7 @@ include /usr/share/dpkg/architecture.mk
 
 # The plugin uses PipeWire's private codec interface: only accept the upstream version it was built against
 SPA_VERSION := $(shell dpkg-query -W -f '$${source:Upstream-Version}' libspa-0.2-dev)
-SPA_NEXT := $(shell echo $(SPA_VERSION) | awk -F. -v OFS=. '{ $$NF++; print }')
+SPA_NEXT := $(shell echo $(SPA_VERSION) | awk -F. -v OFS=. '{ $$NF = $$NF + 1; print }')
 
 %:
 	dh $@

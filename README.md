@@ -37,6 +37,23 @@ systemctl --user restart wireplumber
 
 Each package only fits the PipeWire version of its Ubuntu release. aptX stops working while it is installed and comes back with `sudo apt remove ssc-codec`. Ubuntu 24.04 is not supported because its PipeWire (1.0) is too old. To build the package yourself, see [build-deb.sh](packaging/build-deb.sh).
 
+### Debian
+
+The package needs PipeWire 1.6. On Debian 13 (amd64), [enable trixie-backports](https://backports.debian.org/Instructions/) and install PipeWire from there first:
+
+```bash
+sudo apt install -t trixie-backports pipewire-audio
+```
+
+Then restart your session, download the Debian package from the [latest release](https://github.com/lori28167/SamsungScalableCodec-linux/releases/latest) and run this in the folder that contains it:
+
+```bash
+sudo apt install ./ssc-codec_0.1.0_debian13-backports_amd64.deb
+systemctl --user restart wireplumber
+```
+
+On Debian testing and unstable, PipeWire changes often: build the package yourself with [build-deb.sh](packaging/build-deb.sh). As on Ubuntu, aptX stops working while the package is installed and comes back when you remove it.
+
 ### Fedora and other distributions
 
 On Fedora, the build needs Meson, a C compiler, `pipewire-devel` and `bluez-libs-devel`. From the repository root:
@@ -134,7 +151,7 @@ The standard encoder accepts 16-bit, 32-bit and floating-point input. Its preset
 
 ### How do I use the Samsung Seamless Codec with Galaxy Buds on Linux?
 
-On Arch Linux, install `ssc-codec-git` from the AUR. On Ubuntu 26.04 and 26.10, install the package from the latest release. On other distributions, build and install the plugin with `./install.sh`. Then reconnect the earbuds and select **ssc** in your sound settings. See [Quick start](#quick-start).
+On Arch Linux, install `ssc-codec-git` from the AUR. On Ubuntu 26.04 and 26.10 or Debian 13 with backports, install the package from the latest release. On other distributions, build and install the plugin with `./install.sh`. Then reconnect the earbuds and select **ssc** in your sound settings. See [Quick start](#quick-start).
 
 ### Which Galaxy Buds work?
 
